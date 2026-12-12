@@ -1,6 +1,6 @@
 # Sentinel Edge — Hyperliquid Copy-Trading Bot
 
-[![tests](https://github.com/adensvaz/Sentinal_Hyperliquid/actions/workflows/ci.yml/badge.svg)](https://github.com/adensvaz/Sentinal_Hyperliquid/actions/workflows/ci.yml)
+[![tests](https://github.com/adensvaz/sentinel-hyperliquid/actions/workflows/ci.yml/badge.svg)](https://github.com/adensvaz/sentinel-hyperliquid/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![strategies](https://img.shields.io/badge/strategies-3%20uncorrelated-6b8cff.svg)](#)
@@ -8,6 +8,20 @@
 
 > **Three** uncorrelated algorithmic crypto-futures strategies on **Hyperliquid**, sharing one engine.
 > Modeled on Gamma's **Sentiment Edge** vault. Goal: become a **copy-trading lead** (signal provider).
+
+![Sentinel Edge dashboard on a fresh paper account](docs/dashboard.png)
+
+*The dashboard on a brand new paper account. The live books are linked under [Live Dashboards](#-live-dashboards).*
+
+## Try it in one command
+
+No account and no API keys needed. This reads live market data and prints the book it would open.
+
+```bash
+git clone https://github.com/adensvaz/sentinel-hyperliquid && cd sentinel-hyperliquid && pip install -r requirements.txt && python run.py selftest
+```
+
+> **Read this first.** Every return and Sharpe figure in the table below is a **backtest**. Backtests flatter. Forward results for simple versions of these ideas are tracked in public, hour by hour, at [nobacktest](https://github.com/adensvaz/nobacktest).
 
 | | ⚖ **Market-Neutral** | ⚡ **Momentum + Regime** *(Champion)* | 💰 **Funding Carry** |
 |---|---|---|---|
@@ -246,7 +260,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 # 2. Configure
-cp .env.example .env      # add HYPERLIQUID_API_KEY + HYPERLIQUID_API_SECRET
+cp .env.example .env      # add KOINBAY_API_KEY + KOINBAY_API_SECRET (only needed for live trading)
 
 # 3. Run the MARKET-NEUTRAL book (paper mode — safe; uses config.yaml)
 python run.py selftest    # verify connection + print proposed book

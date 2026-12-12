@@ -343,7 +343,7 @@ class Engine:
                         len(data), len(universe))
             return RebalanceReport(mode=self.mode, equity=self.broker.equity(), gross=0.0, net=0.0,
                                    drawdown_pct=0.0, paused=False, universe_size=len(universe),
-                                   n_long=0, n_short=0, positions=[], fills=[], top_scores=[])
+                                   n_long=0, n_short=0, n_orders=0, positions=[], fills=[], top_scores=[])
         prices = {s: p for s, p in prices.items() if s in allowed}
 
         whale_bias: dict[str, float] = {}
